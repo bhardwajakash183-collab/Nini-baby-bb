@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Nini 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #ffe6ee;
+  overflow-x: hidden;
+}
+
+h1 {
+  color: #c2185b;
+}
+
+p {
+  font-size: 18px;
+  color: #444;
+}
+
+.roses {
+  margin-top: 40px;
+}
+
+.rose-btn {
+  font-size: 50px;
+  cursor: pointer;
+  margin: 15px;
+  display: inline-block;
+}
+
+.message {
+  margin-top: 30px;
+  font-size: 20px;
+  color: #333;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.photo {
+  width: 80%;
+  max-width: 300px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<h1>Happy Rose Day Nini 🌹</h1>
+<p>Click on a rose 🌹</p>
+
+<div class="roses" id="roseContainer">
+  <span class="rose-btn" onclick="showMessage(1)">🌹 Click me</span>
+  <span class="rose-btn" onclick="showMessage(2)">🌹 Click me</span>
+  <span class="rose-btn" onclick="showMessage(3)">🌹 Click me</span>
+</div>
+
+<div class="message" id="message" style="display:none"></div>
+<button id="backBtn" onclick="backToRoses()" style="display:none">Back 🌹</button>
+
+<img src="photo.jpg" id="photo" class="photo" style="display:none">
+<audio id="bgSong" src="song.mp3" autoplay loop></audio>
+
+<script>
+const messages = [
+  "You are my baby booby 😌",
+  "You are my favourite baby booby ❤️",
+  "अब मुझे भूख लग रही है 🤭"
+];
+
+function showMessage(index){
+  document.getElementById("roseContainer").style.display = "none";
+  document.getElementById("message").style.display = "block";
+  document.getElementById("message").innerText = messages[index-1];
+  document.getElementById("backBtn").style.display = "inline-block";
+
+  // Show photo + hearts in background only after last rose
+  if(index === 3){
+    document.getElementById("photo").style.display = "block";
+    startHearts();
+  }
+}
+
+function backToRoses(){
+  document.getElementById("roseContainer").style.display = "block";
+  document.getElementById("message").style.display = "none";
+  document.getElementById("backBtn").style.display = "none";
+}
+
+// Floating hearts
+function startHearts(){
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  }, 400);
+}
+</script>
+
+</body>
+</html>
